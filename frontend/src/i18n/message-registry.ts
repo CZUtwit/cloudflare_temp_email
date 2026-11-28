@@ -651,8 +651,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "状态"
     },
     "title": {
-      "en": "Cloudflare Temp Email",
-      "zh": "Cloudflare 临时邮件"
+      "en": "ShotMail",
+      "zh": "闪邮箱"
     },
     "userCenter": {
       "en": "User Center",
