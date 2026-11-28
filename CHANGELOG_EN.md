@@ -16,6 +16,7 @@
 
 ### Improvements
 - style: |Branding| Rename the header title to ShotMail (闪邮箱 in Chinese) and replace the header logo and favicon with the ShotMail brand icon
+- style: |Appearance| Restyle the frontend in neo-brutalist style (cream background, 3px black borders, hard shadows, yellow/pink/mint/blue accents), light mode only; dark mode is unchanged
 - refactor: |Mail Parsing| Extract backend mail parsing into a shared module without changing parsing behavior or WASM selection
 - refactor: |Address Expiry| Extract shared expiry checks, remove duplicate queries and fallback wrappers, validate the format and time zone of `expiresAt` (a valid future date before 2100 UTC), omit `expires_at` from creation responses, and add the expiry column only during version migration
 
