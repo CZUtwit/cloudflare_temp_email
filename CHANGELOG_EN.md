@@ -14,7 +14,7 @@
 
 ### Bug Fixes
 
-### Improvement
+### Improvements
 - style: |Branding| Rename the header title to ShotMail (闪邮箱 in Chinese) and replace the header logo and favicon with the ShotMail brand icon
 - refactor: |Mail Parsing| Extract backend mail parsing into a shared module without changing parsing behavior or WASM selection
 - refactor: |Address Expiry| Extract shared expiry checks, remove duplicate queries and fallback wrappers, validate the format and time zone of `expiresAt` (a valid future date before 2100 UTC), omit `expires_at` from creation responses, and add the expiry column only during version migration
