@@ -21,6 +21,50 @@ const adClient = APP_CONFIG.GOOGLE_AD_CLIENT;
 const adSlot = APP_CONFIG.GOOGLE_AD_SLOT;
 const { locale } = useI18n({ useScope: 'global' });
 const theme = computed(() => isDark.value ? darkTheme : null)
+// Neo-brutalist light theme: palette only (colors / radii). The heavy
+// lifting (3px borders, hard shadows) lives in styles/neo-brutalist.css.
+// Type colors are darkened variants so Naive's own tinted text stays
+// readable; the bright accent fills are painted by the CSS file.
+// Dark theme is left untouched.
+const neoBrutalistThemeOverrides = {
+  common: {
+    primaryColor: '#111111',
+    primaryColorHover: '#333333',
+    primaryColorPressed: '#000000',
+    primaryColorSuppl: '#111111',
+    infoColor: '#3b6fd4',
+    infoColorHover: '#2f5cb8',
+    infoColorPressed: '#274e9e',
+    infoColorSuppl: '#3b6fd4',
+    successColor: '#1e9e6a',
+    successColorHover: '#188a5b',
+    successColorPressed: '#14754d',
+    successColorSuppl: '#1e9e6a',
+    warningColor: '#b8860b',
+    warningColorHover: '#9a7209',
+    warningColorPressed: '#7d5d07',
+    warningColorSuppl: '#b8860b',
+    errorColor: '#e5487b',
+    errorColorHover: '#cf3a6a',
+    errorColorPressed: '#b92f59',
+    errorColorSuppl: '#e5487b',
+    borderRadius: '12px',
+    borderRadiusSmall: '10px',
+    fontWeightStrong: '700',
+  },
+  Button: {
+    borderRadiusMedium: '12px',
+    borderRadiusSmall: '10px',
+    fontWeight: '700',
+  },
+  Card: {
+    borderRadius: '16px',
+  },
+  Input: {
+    borderRadius: '12px',
+  },
+}
+const themeOverrides = computed(() => isDark.value ? undefined : neoBrutalistThemeOverrides)
 const localeConfig = computed(() => getNaiveLocaleConfig(isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE))
 const isMobile = useIsMobile()
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value);
@@ -30,6 +74,10 @@ const gridMaxCols = computed(() => showAd.value ? 8 : 12);
 watchEffect(() => {
   if (typeof document === 'undefined') return
   document.documentElement.lang = isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE
+  // Neo-brutalist look applies to the light theme only (see
+  // styles/neo-brutalist.css); dark mode keeps Naive's default dark theme.
+  document.documentElement.classList.toggle('nb-light', !isDark.value)
+  document.documentElement.classList.toggle('nb-dark', isDark.value)
 })
 
 if (showAd.value) {
@@ -88,7 +136,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme">
+  <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme" :theme-overrides="themeOverrides">
     <n-global-style />
     <n-spin description="loading..." :show="loading">
       <n-notification-provider container-style="margin-top: 60px;">

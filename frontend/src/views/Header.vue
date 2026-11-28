@@ -333,6 +333,11 @@ onMounted(async () => {
 <style scoped>
 .header-logo {
     margin-left: 10px;
+    /* neo-brutalist: chunky rounded-square logo with hard shadow */
+    border: 3px solid #111;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 #111;
+    overflow: hidden;
 }
 
 :deep(.n-page-header) {
