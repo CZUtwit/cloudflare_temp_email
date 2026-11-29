@@ -333,10 +333,12 @@ onMounted(async () => {
 <style scoped>
 .header-logo {
     margin-left: 10px;
-    /* neo-brutalist: chunky rounded-square logo with hard shadow */
-    border: 3px solid #111;
+    /* neo-brutalist: chunky rounded-square logo with hard shadow.
+       Border/shadow use the theme "ink" variable so it stays visible in
+       dark mode too (cream on dark, black on light). */
+    border: 3px solid var(--nb-line, #111);
     border-radius: 12px;
-    box-shadow: 3px 3px 0 #111;
+    box-shadow: 3px 3px 0 var(--nb-line, #111);
     overflow: hidden;
 }
 
