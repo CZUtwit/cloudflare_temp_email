@@ -1,7 +1,4 @@
 <script setup>
-import {
-  darkTheme,
-} from 'naive-ui'
 import { computed, onMounted, watchEffect } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
@@ -15,12 +12,13 @@ import { DEFAULT_LOCALE, isSupportedLocale } from './i18n/utils'
 import { APP_CONFIG } from './config'
 
 const {
-  isDark, loading, useSideMargin, telegramApp, isTelegram
+  loading, useSideMargin, telegramApp, isTelegram
 } = useGlobalState()
 const adClient = APP_CONFIG.GOOGLE_AD_CLIENT;
 const adSlot = APP_CONFIG.GOOGLE_AD_SLOT;
 const { locale } = useI18n({ useScope: 'global' });
-const theme = computed(() => isDark.value ? darkTheme : null)
+// Light-only site: no dark theme is applied, the light neo-brutalist
+// overrides below always win.
 // Neo-brutalist light theme: palette only (colors / radii). The heavy
 // lifting (3px borders, hard shadows) lives in styles/neo-brutalist.css.
 // Type colors are darkened variants so Naive's own tinted text stays
@@ -63,49 +61,6 @@ const neoBrutalistThemeOverrides = {
     borderRadius: '12px',
   },
 }
-// Neo-brutalist dark theme: same radii/weights as the light variant; type
-// colors are bright accent variants so Naive's own tinted text stays
-// readable on the dark background (the light variant uses darkened
-// variants for the same reason).
-const neoBrutalistDarkThemeOverrides = {
-  common: {
-    primaryColor: '#ffd21f',
-    primaryColorHover: '#ffe97a',
-    primaryColorPressed: '#e0b400',
-    primaryColorSuppl: '#ffd21f',
-    infoColor: '#8fb8ff',
-    infoColorHover: '#a9c6ff',
-    infoColorPressed: '#6f9ef5',
-    infoColorSuppl: '#8fb8ff',
-    successColor: '#7fe7d2',
-    successColorHover: '#9deedd',
-    successColorPressed: '#5ccbb4',
-    successColorSuppl: '#7fe7d2',
-    warningColor: '#ffd21f',
-    warningColorHover: '#ffe97a',
-    warningColorPressed: '#e0b400',
-    warningColorSuppl: '#ffd21f',
-    errorColor: '#ff6fa5',
-    errorColorHover: '#ff8fb8',
-    errorColorPressed: '#e5497f',
-    errorColorSuppl: '#ff6fa5',
-    borderRadius: '12px',
-    borderRadiusSmall: '10px',
-    fontWeightStrong: '700',
-  },
-  Button: {
-    borderRadiusMedium: '12px',
-    borderRadiusSmall: '10px',
-    fontWeight: '700',
-  },
-  Card: {
-    borderRadius: '16px',
-  },
-  Input: {
-    borderRadius: '12px',
-  },
-}
-const themeOverrides = computed(() => isDark.value ? neoBrutalistDarkThemeOverrides : neoBrutalistThemeOverrides)
 const localeConfig = computed(() => getNaiveLocaleConfig(isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE))
 const isMobile = useIsMobile()
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value);
@@ -115,10 +70,10 @@ const gridMaxCols = computed(() => showAd.value ? 8 : 12);
 watchEffect(() => {
   if (typeof document === 'undefined') return
   document.documentElement.lang = isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE
-  // Neo-brutalist look applies to both themes now (see
-  // styles/neo-brutalist.css); the html class scopes the palette.
-  document.documentElement.classList.toggle('nb-light', !isDark.value)
-  document.documentElement.classList.toggle('nb-dark', isDark.value)
+  // Light-only site: the neo-brutalist look (see
+  // styles/neo-brutalist.css) always applies; the dark class is never set.
+  document.documentElement.classList.add('nb-light')
+  document.documentElement.classList.remove('nb-dark')
 })
 
 if (showAd.value) {
@@ -177,7 +132,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme" :theme-overrides="themeOverrides">
+  <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme-overrides="neoBrutalistThemeOverrides">
     <n-global-style />
     <n-spin description="loading..." :show="loading">
       <n-notification-provider container-style="margin-top: 60px;">

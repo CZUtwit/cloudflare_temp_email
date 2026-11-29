@@ -1,17 +1,12 @@
 /**
  * Neo-brutalist theme for the 闪邮箱 / ShotMail frontend.
  *
- * Applies to BOTH themes. App.vue toggles `nb-light` / `nb-dark` on <html>
- * from the dark-mode switch. The visual language is shared (3px borders,
- * hard offset shadows, bright accents yellow / pink / mint / blue, bold
- * text, chunky ~12-16px rounded corners); each mode only swaps the palette
- * through CSS variables, so light and dark can never drift apart.
- *
- * Light palette (matches the 投单汇管 mini-program reference): cream page
- * background, white surfaces, black "ink" borders and shadows.
- * Dark palette: deep charcoal page background, slightly lighter dark
- * surfaces, cream "ink" borders and shadows (black-on-black would be
- * invisible), same bright accent fills with black text.
+ * Light-only: dark mode was removed, so the site always renders this
+ * look. App.vue always sets `nb-light` on <html>. Visual language:
+ * 3px borders, hard offset shadows, bright accents yellow / pink /
+ * mint / blue, bold text, chunky ~12-16px rounded corners. Palette
+ * (matches the 投单汇管 mini-program reference): cream page background,
+ * white surfaces, black "ink" borders and shadows.
  *
  * No functionality is changed here - this file only restyles Naive UI
  * components. It is the single source of truth for the look; the
@@ -19,7 +14,7 @@
  * (colors / radii) so Naive's own tinted variants stay consistent.
  */
 
-/* ---- shared accent colors (same in both modes) ---- */
+/* ---- shared accent colors ---- */
 :root {
   --nb-cream: #fff6db;
   --nb-yellow: #ffd21f;
@@ -46,58 +41,32 @@ html.nb-light {
   --nb-divider: #ece1bd;
 }
 
-/* ---- dark palette ---- */
-html.nb-dark {
-  --nb-bg: #1e1e1a;
-  --nb-surface: #2b2b26;
-  --nb-surface-2: #33332b;
-  --nb-line: #fff6db;
-  --nb-text: #f5efdc;
-  --nb-shadow: 5px 5px 0 var(--nb-line);
-  --nb-shadow-sm: 4px 4px 0 var(--nb-line);
-  --nb-shadow-lg: 6px 6px 0 var(--nb-line);
-  --nb-soft-yellow: #453d0c;
-  --nb-soft-pink: #421527;
-  --nb-soft-mint: #0d2f27;
-  --nb-soft-blue: #12294d;
-  --nb-soft-cream: #33301f;
-  --nb-divider: #3d3a2e;
-}
-
 /* ---- page background / base text ---- */
 html.nb-light,
-html.nb-dark,
-html.nb-light body,
-html.nb-dark body {
+html.nb-light body{
   background-color: var(--nb-bg) !important;
 }
 
-html.nb-light body,
-html.nb-dark body {
+html.nb-light body{
   color: var(--nb-text);
 }
 
-html.nb-light #app,
-html.nb-dark #app {
+html.nb-light #app{
   background-color: var(--nb-bg);
 }
 
-html.nb-light ::selection,
-html.nb-dark ::selection {
+html.nb-light ::selection{
   background: var(--nb-yellow);
   color: #111111;
 }
 
 /* Naive UI layout containers are opaque by default - let the page background show through */
 html.nb-light .n-layout,
-html.nb-dark .n-layout,
-html.nb-light .n-layout-scroll-container,
-html.nb-dark .n-layout-scroll-container {
+html.nb-light .n-layout-scroll-container{
   background-color: transparent !important;
 }
 
-html.nb-light .n-layout-sider,
-html.nb-dark .n-layout-sider {
+html.nb-light .n-layout-sider{
   background-color: var(--nb-surface) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 16px !important;
@@ -105,8 +74,7 @@ html.nb-dark .n-layout-sider {
 }
 
 /* ---- header: yellow title bar like the reference app's title pill ---- */
-html.nb-light .n-page-header,
-html.nb-dark .n-page-header {
+html.nb-light .n-page-header{
   background: var(--nb-yellow);
   border: 3px solid var(--nb-line);
   border-radius: 16px;
@@ -115,31 +83,27 @@ html.nb-dark .n-page-header {
   margin-bottom: 14px;
 }
 
-html.nb-light .n-page-header__title h3,
-html.nb-dark .n-page-header__title h3 {
+html.nb-light .n-page-header__title h3{
   font-weight: 900 !important;
   color: #111111 !important;
   font-size: 24px;
 }
 
 /* ---- cards & panels ---- */
-html.nb-light .n-card,
-html.nb-dark .n-card {
+html.nb-light .n-card{
   background-color: var(--nb-surface) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 16px !important;
   box-shadow: var(--nb-shadow) !important;
 }
 
-html.nb-light .n-card-header,
-html.nb-dark .n-card-header {
+html.nb-light .n-card-header{
   font-weight: 800 !important;
   color: var(--nb-text) !important;
 }
 
 /* ---- buttons: chunky, hard shadow, press-down effect ---- */
-html.nb-light .n-button,
-html.nb-dark .n-button {
+html.nb-light .n-button{
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
   box-shadow: var(--nb-shadow-sm) !important;
@@ -148,52 +112,44 @@ html.nb-dark .n-button {
   color: var(--nb-text) !important;
 }
 
-html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):hover,
-html.nb-dark .n-button:not(.n-button--disabled):not(.n-button--loading):hover {
+html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):hover{
   transform: translate(1px, 1px);
   box-shadow: 3px 3px 0 var(--nb-line) !important;
 }
 
-html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):active,
-html.nb-dark .n-button:not(.n-button--disabled):not(.n-button--loading):active {
+html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):active{
   transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 var(--nb-line) !important;
 }
 
-/* bright accent fills keep black text in both modes */
-html.nb-light .n-button--primary-type,
-html.nb-dark .n-button--primary-type {
+/* bright accent fills keep black text */
+html.nb-light .n-button--primary-type{
   background-color: var(--nb-yellow) !important;
   color: #111111 !important;
 }
 
-html.nb-light .n-button--info-type,
-html.nb-dark .n-button--info-type {
+html.nb-light .n-button--info-type{
   background-color: var(--nb-blue) !important;
   color: #111111 !important;
 }
 
-html.nb-light .n-button--success-type,
-html.nb-dark .n-button--success-type {
+html.nb-light .n-button--success-type{
   background-color: var(--nb-mint) !important;
   color: #111111 !important;
 }
 
-html.nb-light .n-button--warning-type,
-html.nb-dark .n-button--warning-type {
+html.nb-light .n-button--warning-type{
   background-color: var(--nb-yellow) !important;
   color: #111111 !important;
 }
 
-html.nb-light .n-button--error-type,
-html.nb-dark .n-button--error-type {
+html.nb-light .n-button--error-type{
   background-color: var(--nb-pink) !important;
   color: #111111 !important;
 }
 
 /* text buttons (icon / inline actions) stay borderless */
-html.nb-light .n-button--text-type,
-html.nb-dark .n-button--text-type {
+html.nb-light .n-button--text-type{
   border: none !important;
   border-radius: 8px !important;
   box-shadow: none !important;
@@ -202,13 +158,9 @@ html.nb-dark .n-button--text-type {
 
 /* ---- inputs / selects / textareas ---- */
 html.nb-light .n-input,
-html.nb-dark .n-input,
 html.nb-light .n-base-selection,
-html.nb-dark .n-base-selection,
 html.nb-light .n-input-number,
-html.nb-dark .n-input-number,
-html.nb-light .n-auto-complete,
-html.nb-dark .n-auto-complete {
+html.nb-light .n-auto-complete{
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
   background-color: var(--nb-surface) !important;
@@ -216,34 +168,24 @@ html.nb-dark .n-auto-complete {
 }
 
 html.nb-light .n-input--focus,
-html.nb-dark .n-input--focus,
 html.nb-light .n-base-selection--focus,
-html.nb-dark .n-base-selection--focus,
-html.nb-light .n-base-selection--active,
-html.nb-dark .n-base-selection--active {
+html.nb-light .n-base-selection--active{
   box-shadow: var(--nb-shadow-sm) !important;
   background-color: var(--nb-surface-2) !important;
 }
 
 html.nb-light .n-input__input-el,
-html.nb-dark .n-input__input-el,
 html.nb-light .n-base-selection-label,
-html.nb-dark .n-base-selection-label,
-html.nb-light .n-input-number .n-input__input-el,
-html.nb-dark .n-input-number .n-input__input-el {
+html.nb-light .n-input-number .n-input__input-el{
   font-weight: 600;
   color: var(--nb-text);
 }
 
 /* dropdown / select / autocomplete menus and popovers */
 html.nb-light .n-base-select-menu,
-html.nb-dark .n-base-select-menu,
 html.nb-light .n-auto-complete-menu,
-html.nb-dark .n-auto-complete-menu,
 html.nb-light .n-dropdown-menu,
-html.nb-dark .n-dropdown-menu,
-html.nb-light .n-popover,
-html.nb-dark .n-popover {
+html.nb-light .n-popover{
   background-color: var(--nb-surface) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
@@ -251,17 +193,14 @@ html.nb-dark .n-popover {
 }
 
 html.nb-light .n-base-select-option--selected,
-html.nb-dark .n-base-select-option--selected,
-html.nb-light .n-dropdown-option--selected,
-html.nb-dark .n-dropdown-option--selected {
+html.nb-light .n-dropdown-option--selected{
   background-color: var(--nb-soft-yellow) !important;
   color: var(--nb-text) !important;
   font-weight: 700;
 }
 
 /* ---- tabs (mailbox tab bar) ---- */
-html.nb-light .n-tabs--card-type .n-tabs-tab,
-html.nb-dark .n-tabs--card-type .n-tabs-tab {
+html.nb-light .n-tabs--card-type .n-tabs-tab{
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px 12px 0 0 !important;
   background-color: var(--nb-surface) !important;
@@ -269,150 +208,126 @@ html.nb-dark .n-tabs--card-type .n-tabs-tab {
   color: var(--nb-text) !important;
 }
 
-html.nb-light .n-tabs--card-type .n-tabs-tab--active,
-html.nb-dark .n-tabs--card-type .n-tabs-tab--active {
+html.nb-light .n-tabs--card-type .n-tabs-tab--active{
   background-color: var(--nb-yellow) !important;
   color: #111111 !important;
 }
 
-html.nb-light .n-tabs--line-type .n-tabs-tab--active,
-html.nb-dark .n-tabs--line-type .n-tabs-tab--active {
+html.nb-light .n-tabs--line-type .n-tabs-tab--active{
   color: var(--nb-text) !important;
   font-weight: 800 !important;
 }
 
 /* ---- mail list rows ---- */
-html.nb-light .n-list-item:hover,
-html.nb-dark .n-list-item:hover {
+html.nb-light .n-list-item:hover{
   background-color: var(--nb-soft-cream) !important;
 }
 
 /* ---- data tables (admin pages) ---- */
-html.nb-light .n-data-table,
-html.nb-dark .n-data-table {
+html.nb-light .n-data-table{
   border: 3px solid var(--nb-line) !important;
   border-radius: 14px !important;
   overflow: hidden;
   box-shadow: var(--nb-shadow) !important;
 }
 
-html.nb-light .n-data-table th.n-data-table-th,
-html.nb-dark .n-data-table th.n-data-table-th {
+html.nb-light .n-data-table th.n-data-table-th{
   background-color: var(--nb-soft-yellow) !important;
   color: var(--nb-text) !important;
   font-weight: 800 !important;
   border-bottom: 3px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-data-table td.n-data-table-td,
-html.nb-dark .n-data-table td.n-data-table-td {
+html.nb-light .n-data-table td.n-data-table-td{
   border-bottom: 2px solid var(--nb-divider) !important;
 }
 
 /* ---- alerts ---- */
-html.nb-light .n-alert,
-html.nb-dark .n-alert {
+html.nb-light .n-alert{
   border: 3px solid var(--nb-line) !important;
   border-radius: 14px !important;
   box-shadow: var(--nb-shadow) !important;
   font-weight: 600;
 }
 
-html.nb-light .n-alert--info-type,
-html.nb-dark .n-alert--info-type {
+html.nb-light .n-alert--info-type{
   background-color: var(--nb-soft-blue) !important;
 }
 
-html.nb-light .n-alert--warning-type,
-html.nb-dark .n-alert--warning-type {
+html.nb-light .n-alert--warning-type{
   background-color: var(--nb-soft-cream) !important;
 }
 
-html.nb-light .n-alert--success-type,
-html.nb-dark .n-alert--success-type {
+html.nb-light .n-alert--success-type{
   background-color: var(--nb-soft-mint) !important;
 }
 
-html.nb-light .n-alert--error-type,
-html.nb-dark .n-alert--error-type {
+html.nb-light .n-alert--error-type{
   background-color: var(--nb-soft-pink) !important;
 }
 
 /* ---- tags ---- */
-html.nb-light .n-tag,
-html.nb-dark .n-tag {
+html.nb-light .n-tag{
   border: 2px solid var(--nb-line) !important;
   border-radius: 10px !important;
   font-weight: 700 !important;
   color: var(--nb-text) !important;
 }
 
-html.nb-light .n-tag--info-type,
-html.nb-dark .n-tag--info-type {
+html.nb-light .n-tag--info-type{
   background-color: var(--nb-soft-blue) !important;
 }
 
-html.nb-light .n-tag--success-type,
-html.nb-dark .n-tag--success-type {
+html.nb-light .n-tag--success-type{
   background-color: var(--nb-soft-mint) !important;
 }
 
-html.nb-light .n-tag--warning-type,
-html.nb-dark .n-tag--warning-type {
+html.nb-light .n-tag--warning-type{
   background-color: var(--nb-soft-cream) !important;
 }
 
-html.nb-light .n-tag--error-type,
-html.nb-dark .n-tag--error-type {
+html.nb-light .n-tag--error-type{
   background-color: var(--nb-soft-pink) !important;
 }
 
 /* ---- modal / dialog / drawer ---- */
 html.nb-light .n-modal,
-html.nb-dark .n-modal,
-html.nb-light .n-dialog,
-html.nb-dark .n-dialog {
+html.nb-light .n-dialog{
   background-color: var(--nb-surface) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 16px !important;
   box-shadow: var(--nb-shadow-lg) !important;
 }
 
-html.nb-light .n-drawer,
-html.nb-dark .n-drawer {
+html.nb-light .n-drawer{
   background-color: var(--nb-bg) !important;
   border-left: 3px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-drawer--top-placement,
-html.nb-dark .n-drawer--top-placement {
+html.nb-light .n-drawer--top-placement{
   border-left: none !important;
   border-bottom: 3px solid var(--nb-line) !important;
 }
 
 /* ---- menu (header nav) ---- */
-html.nb-light .n-menu-item-content,
-html.nb-dark .n-menu-item-content {
+html.nb-light .n-menu-item-content{
   font-weight: 700 !important;
   border-radius: 12px !important;
 }
 
-html.nb-light .n-menu-item-content--selected,
-html.nb-dark .n-menu-item-content--selected {
-  /* black text on the yellow selected pill, in both modes */
+html.nb-light .n-menu-item-content--selected{
+  /* black text on the yellow selected pill */
   color: #111111 !important;
 }
 
-html.nb-light .n-menu-item-content--selected::before,
-html.nb-dark .n-menu-item-content--selected::before {
+html.nb-light .n-menu-item-content--selected::before{
   background-color: var(--nb-yellow) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
 }
 
 /* ---- pagination ---- */
-html.nb-light .n-pagination-item,
-html.nb-dark .n-pagination-item {
+html.nb-light .n-pagination-item{
   border: 3px solid var(--nb-line) !important;
   border-radius: 10px !important;
   font-weight: 700 !important;
@@ -420,95 +335,78 @@ html.nb-dark .n-pagination-item {
   color: var(--nb-text) !important;
 }
 
-html.nb-light .n-pagination-item--active,
-html.nb-dark .n-pagination-item--active {
+html.nb-light .n-pagination-item--active{
   background-color: var(--nb-yellow) !important;
   color: #111111 !important;
 }
 
 /* ---- switch / checkbox / radio / slider ---- */
-html.nb-light .n-switch--active .n-switch__rail,
-html.nb-dark .n-switch--active .n-switch__rail {
+html.nb-light .n-switch--active .n-switch__rail{
   background-color: var(--nb-yellow) !important;
 }
 
-html.nb-light .n-switch__rail,
-html.nb-dark .n-switch__rail {
+html.nb-light .n-switch__rail{
   border: 3px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-switch__button,
-html.nb-dark .n-switch__button {
+html.nb-light .n-switch__button{
   border: 2px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-checkbox,
-html.nb-dark .n-checkbox {
-  /* the check mark sits on a yellow box when checked, in both modes */
+html.nb-light .n-checkbox{
+  /* the check mark sits on a yellow box when checked */
   --n-check-mark-color: #111111 !important;
 }
 
-html.nb-light .n-checkbox-box,
-html.nb-dark .n-checkbox-box {
+html.nb-light .n-checkbox-box{
   border: 2px solid var(--nb-line) !important;
   border-radius: 6px !important;
 }
 
-html.nb-light .n-checkbox--checked .n-checkbox-box,
-html.nb-dark .n-checkbox--checked .n-checkbox-box {
+html.nb-light .n-checkbox--checked .n-checkbox-box{
   background-color: var(--nb-yellow) !important;
 }
 
-html.nb-light .n-checkbox--checked .n-checkbox-box__check,
-html.nb-dark .n-checkbox--checked .n-checkbox-box__check {
+html.nb-light .n-checkbox--checked .n-checkbox-box__check{
   border-color: #111111 !important;
 }
 
-html.nb-light .n-radio-box,
-html.nb-dark .n-radio-box {
+html.nb-light .n-radio-box{
   border: 2px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-radio--checked .n-radio-box,
-html.nb-dark .n-radio--checked .n-radio-box {
+html.nb-light .n-radio--checked .n-radio-box{
   background-color: var(--nb-yellow) !important;
 }
 
-html.nb-light .n-slider-rail,
-html.nb-dark .n-slider-rail {
+html.nb-light .n-slider-rail{
   border: 2px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-slider-rail__fill,
-html.nb-dark .n-slider-rail__fill {
+html.nb-light .n-slider-rail__fill{
   background-color: var(--nb-yellow) !important;
 }
 
-html.nb-light .n-slider-handle,
-html.nb-dark .n-slider-handle {
+html.nb-light .n-slider-handle{
   border: 3px solid var(--nb-line) !important;
   background-color: var(--nb-surface) !important;
 }
 
 /* ---- form labels / collapse / misc ---- */
-html.nb-light .n-form-item-label,
-html.nb-dark .n-form-item-label {
+html.nb-light .n-form-item-label{
   font-weight: 700 !important;
   color: var(--nb-text) !important;
 }
 
-html.nb-light .n-collapse-item__header,
-html.nb-dark .n-collapse-item__header {
+html.nb-light .n-collapse-item__header{
   font-weight: 700 !important;
 }
 
-html.nb-light .n-divider:not(.n-divider--vertical),
-html.nb-dark .n-divider:not(.n-divider--vertical) {
+html.nb-light .n-divider:not(.n-divider--vertical){
   border-top: 3px solid var(--nb-line) !important;
 }
 
-html.nb-light .n-message,
-html.nb-dark .n-message {
+html.nb-light .n-message{
   background-color: var(--nb-surface) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
@@ -516,16 +414,14 @@ html.nb-dark .n-message {
   font-weight: 700;
 }
 
-html.nb-light .n-notification,
-html.nb-dark .n-notification {
+html.nb-light .n-notification{
   background-color: var(--nb-surface) !important;
   border: 3px solid var(--nb-line) !important;
   border-radius: 14px !important;
   box-shadow: var(--nb-shadow) !important;
 }
 
-html.nb-light .n-back-top,
-html.nb-dark .n-back-top {
+html.nb-light .n-back-top{
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
   box-shadow: var(--nb-shadow-sm) !important;
@@ -533,67 +429,57 @@ html.nb-dark .n-back-top {
   color: #111111 !important;
 }
 
-/* ---- mobile layout (both modes) ----
+/* ---- mobile layout ----
  * Hard shadows and 3px borders eat horizontal space on narrow screens, so
  * shrink the shadow offsets and paddings, keep modals inside the viewport,
  * and never let the page scroll sideways. Desktop layout is untouched. */
 @media (max-width: 640px) {
-  html.nb-light,
-  html.nb-dark {
+  html.nb-light{
     --nb-shadow: 3px 3px 0 var(--nb-line);
     --nb-shadow-sm: 2px 2px 0 var(--nb-line);
     --nb-shadow-lg: 4px 4px 0 var(--nb-line);
     overflow-x: clip;
   }
 
-  html.nb-light body,
-  html.nb-dark body {
+  html.nb-light body{
     overflow-x: hidden;
     overflow-x: clip;
   }
 
   /* tighter header bar and title that fits narrow screens */
-  html.nb-light .n-page-header,
-  html.nb-dark .n-page-header {
+  html.nb-light .n-page-header{
     padding: 8px 12px;
     margin-bottom: 10px;
   }
 
-  html.nb-light .n-page-header__title h3,
-  html.nb-dark .n-page-header__title h3 {
+  html.nb-light .n-page-header__title h3{
     font-size: clamp(16px, 5vw, 20px) !important;
   }
 
   /* tighter card padding so content keeps room to breathe */
-  html.nb-light .n-card > .n-card__content,
-  html.nb-dark .n-card > .n-card__content {
+  html.nb-light .n-card > .n-card__content{
     padding: 14px !important;
   }
 
   /* centered flex wrappers (login card, address bar) keep side margins small */
-  html.nb-light .center,
-  html.nb-dark .center {
+  html.nb-light .center{
     margin: 12px 8px !important;
   }
 
   /* fixed-width modals (e.g. the 720px address manager) must fit the screen */
-  html.nb-light .n-modal,
-  html.nb-dark .n-modal {
+  html.nb-light .n-modal{
     max-width: calc(100vw - 24px) !important;
   }
 
   /* tables already scroll inside their wrappers; compact cells on mobile */
   html.nb-light .n-data-table th.n-data-table-th,
-  html.nb-dark .n-data-table th.n-data-table-th,
-  html.nb-light .n-data-table td.n-data-table-td,
-  html.nb-dark .n-data-table td.n-data-table-td {
+  html.nb-light .n-data-table td.n-data-table-td{
     padding: 8px !important;
     font-size: 13px;
   }
 
   /* tappable buttons on touch screens */
-  html.nb-light .n-button:not(.n-button--text-type),
-  html.nb-dark .n-button:not(.n-button--text-type) {
+  html.nb-light .n-button:not(.n-button--text-type){
     min-height: 40px;
   }
 }
