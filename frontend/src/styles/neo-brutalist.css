@@ -110,16 +110,31 @@ html.nb-light .n-button{
   font-weight: 700 !important;
   background-color: var(--nb-surface) !important;
   color: var(--nb-text) !important;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
-html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):hover{
-  transform: translate(1px, 1px);
-  box-shadow: 3px 3px 0 var(--nb-line) !important;
+/* Hover is reserved for real pointer devices so touch taps never leave a
+   button visually stuck in its hover state. */
+@media (hover: hover) and (pointer: fine) {
+  html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):not(.n-button--text-type):hover{
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 0 var(--nb-line) !important;
+  }
 }
 
-html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):active{
+html.nb-light .n-button:not(.n-button--disabled):not(.n-button--loading):not(.n-button--text-type):active{
   transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 var(--nb-line) !important;
+}
+
+html.nb-light .n-button:focus-visible{
+  outline: 3px solid #2457d6 !important;
+  outline-offset: 3px;
+}
+
+html.nb-light .n-button--disabled{
+  cursor: not-allowed !important;
+  opacity: 0.58;
 }
 
 /* bright accent fills keep black text */

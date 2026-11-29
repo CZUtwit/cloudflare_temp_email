@@ -137,7 +137,7 @@ onMounted(async () => {
     <n-spin description="loading..." :show="loading">
       <n-notification-provider container-style="margin-top: 60px;">
         <n-message-provider container-style="margin-top: 20px;">
-          <n-grid x-gap="12" :cols="gridMaxCols">
+          <n-grid class="app-shell-grid" x-gap="12" :cols="gridMaxCols">
             <n-gi v-if="showSideMargin" span="1">
               <div class="side" v-if="showAd">
                 <ins class="adsbygoogle" style="display:block" :data-ad-client="adClient" :data-ad-slot="adSlot"
@@ -145,8 +145,8 @@ onMounted(async () => {
               </div>
             </n-gi>
             <n-gi :span="!showSideMargin ? gridMaxCols : (gridMaxCols - 2)">
-              <div class="main">
-                <n-space vertical>
+              <div class="main app-main">
+                <n-space class="app-content-space" vertical>
                   <n-layout style="min-height: 80vh;">
                     <Header />
                     <router-view></router-view>
@@ -188,24 +188,54 @@ onMounted(async () => {
 </style>
 
 <style scoped>
+/* Keep the application content in normal document flow. A fixed 100vh
+   wrapper clipped long admin forms and made mobile scrolling inconsistent. */
+.app-shell-grid {
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+  align-items: start;
+}
+
+.app-shell-grid > :deep(.n-gi) {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+}
+
 .side {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
 }
 
-.main {
-  height: 100vh;
-  text-align: center;
+.app-main {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1680px;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+  margin-inline: auto;
+  text-align: initial;
 }
 
-.n-grid {
-  height: 100%;
+.app-content-space {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
 }
 
-.n-gi {
-  height: 100%;
+.app-content-space :deep(.n-space-item) {
+  min-width: 0;
 }
 
-.n-space {
-  height: 100%;
+@media (max-width: 767px) {
+  .app-main {
+    padding-inline: 2px;
+  }
 }
 </style>
