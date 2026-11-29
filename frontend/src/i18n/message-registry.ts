@@ -1110,6 +1110,14 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.user.AddressManagement": {
+    "emptyAddress": {
+      "en": "No linked addresses yet",
+      "zh": "还没有绑定邮箱"
+    },
+    "emptySearch": {
+      "en": "No matching addresses",
+      "zh": "没有找到匹配的邮箱"
+    },
     "expires_at": {
       "en": "Expires At",
       "zh": "过期时间"

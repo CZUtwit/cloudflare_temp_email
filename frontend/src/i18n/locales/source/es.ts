@@ -116,6 +116,8 @@ export const esMessages = {
   "views.admin.UserOauth2Settings.addOauth2": "Añadir OAuth2",
   "components.AddressSelect.selectMailbox": "Seleccionar buzón",
   "views.user.AddressManagement.address": "Dirección",
+  "views.user.AddressManagement.emptyAddress": "Aún no hay direcciones vinculadas",
+  "views.user.AddressManagement.emptySearch": "No hay direcciones coincidentes",
   "views.index.TelegramAddress.address": "Dirección",
   "views.admin.SenderAccess.address": "Dirección",
   "views.index.LocalAddress.loginMethod": "Método de inicio de sesión",

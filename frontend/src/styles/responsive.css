@@ -170,7 +170,7 @@ html.nb-light #app .n-button:not(.n-button--disabled):not(.n-button--loading):no
     display: none;
   }
 
-  html.nb-light #app .n-tabs--card-type .n-tabs-tab {
+  html.nb-light #app .n-tabs--card-type > .n-tabs-nav .n-tabs-tab {
     flex: 0 0 auto;
   }
 
@@ -332,5 +332,156 @@ html.nb-light #app .n-button:not(.n-button--disabled):not(.n-button--loading):no
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout fixes. Selectors are not scoped to #app where the element can also
+ * appear inside a modal (modals are teleported to document.body).
+ * ------------------------------------------------------------------------- */
+
+/* n-layout clips overflow, which cut off the right/bottom hard shadows. */
+#app .app-content-space .n-layout > .n-layout-scroll-container {
+  padding: 0 6px 6px 0;
+}
+
+/* Second-level (segment) tabs: two clear buttons instead of the sliding pill. */
+html.nb-light .n-tabs.n-tabs--segment-type > .n-tabs-nav .n-tabs-rail {
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+}
+
+html.nb-light .n-tabs.n-tabs--segment-type > .n-tabs-nav .n-tabs-capsule {
+  display: none;
+}
+
+html.nb-light .n-tabs.n-tabs--segment-type > .n-tabs-nav .n-tabs-tab {
+  min-height: 44px;
+  border: 3px solid var(--nb-line);
+  border-radius: 12px;
+  background: var(--nb-surface);
+  color: var(--nb-text);
+  font-weight: 700;
+}
+
+html.nb-light .n-tabs.n-tabs--segment-type > .n-tabs-nav .n-tabs-tab--active {
+  background: var(--nb-yellow);
+}
+
+html.nb-light .n-tabs.n-tabs--segment-type > .n-tabs-nav .n-tabs-tab:focus-visible {
+  outline: 3px solid #2457d6;
+  outline-offset: 2px;
+}
+
+/* Search rows: field and button share one height. */
+html.nb-light .query-bar.n-input-group {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+}
+
+html.nb-light .query-bar.n-input-group > .n-input,
+html.nb-light .query-bar.n-input-group > .n-select {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+html.nb-light .query-bar.n-input-group > .n-input,
+html.nb-light .query-bar.n-input-group .n-base-selection {
+  --n-height: 40px !important;
+  min-height: 46px;
+}
+
+html.nb-light .query-bar.n-input-group > .n-button {
+  flex: 0 0 auto;
+  height: 46px;
+  margin: 0 !important;
+  border-radius: 12px !important;
+}
+
+/* Naive squares off inner corners in input groups; these rows have gaps. */
+html.nb-light .query-bar.n-input-group > .n-select .n-base-selection,
+html.nb-light .address-compose.n-input-group > .n-select .n-base-selection {
+  border-radius: 12px !important;
+}
+
+/* Prefix / name / @ / domain fields on the create-address form. */
+html.nb-light .n-input-group-label {
+  border: 3px solid var(--nb-line);
+  border-radius: 12px !important;
+  font-weight: 700;
+}
+
+html.nb-light .n-input-group-label > .n-input-group-label__border {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  html.nb-light .address-compose.n-input-group {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  html.nb-light .address-compose.n-input-group > * {
+    margin: 0 !important;
+  }
+
+  html.nb-light .address-compose.n-input-group > .n-input {
+    flex: 1 1 60%;
+    width: auto;
+    min-width: 0;
+  }
+
+  html.nb-light .address-compose.n-input-group > .n-select {
+    flex: 1 1 calc(100% - 64px);
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* Mail lists read as one framed block. */
+html.nb-light .mail-list-scroll > .n-list {
+  overflow: hidden;
+  border: 3px solid var(--nb-line);
+  border-radius: 14px;
+}
+
+html.nb-light .mail-list-scroll > .n-list:empty {
+  display: none;
+}
+
+/* Quieter footer separator. */
+html.nb-light #app .footer-divider.n-divider {
+  border-top: 2px solid var(--nb-divider) !important;
+}
+
+html.nb-light #app .footer-divider .n-divider__line {
+  background: transparent;
+}
+
+html.nb-light .n-data-table .n-data-table-tr:hover > .n-data-table-td {
+  background-color: var(--nb-surface-2) !important;
+}
+
+@media (max-width: 767px) {
+  /* Compact first-level tabs so more of them fit on one screen. */
+  html.nb-light #app .n-tabs.n-tabs--card-type {
+    --n-tab-gap: 6px !important;
+  }
+
+  html.nb-light #app .n-tabs--card-type > .n-tabs-nav .n-tabs-tab {
+    min-height: 44px;
+    padding: 8px 12px !important;
+    font-size: 14px;
+  }
+
+  html.nb-light .n-pagination .n-pagination-item {
+    min-width: 36px;
+    height: 36px;
   }
 }

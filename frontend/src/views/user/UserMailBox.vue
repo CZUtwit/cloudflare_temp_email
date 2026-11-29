@@ -61,7 +61,7 @@ onMounted(() => {
 
 <template>
     <div style="margin-top: 10px;">
-        <n-input-group>
+        <n-input-group class="query-bar">
             <n-select v-model:value="addressFilter" :options="addressFilterOptions" clearable
                 :placeholder="t('addressQueryTip')" />
             <n-button @click="queryMail" type="primary" tertiary>

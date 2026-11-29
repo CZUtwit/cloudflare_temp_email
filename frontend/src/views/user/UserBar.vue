@@ -30,7 +30,7 @@ onMounted(async () => {
             <n-skeleton style="height: 50vh" />
         </n-card>
         <div v-else-if="userSettings.user_email">
-            <n-alert type="success" :show-icon="false" :bordered="false">
+            <n-alert class="user-bar" type="success" :show-icon="false" :bordered="false">
                 <span>
                     <b>{{ t('currentUser') }} <b>{{ userSettings.user_email }}</b></b>
                 </span>
@@ -52,6 +52,14 @@ onMounted(async () => {
     margin-top: 10px;
     margin-bottom: 10px;
     text-align: center;
+}
+
+.user-bar {
+    overflow-wrap: anywhere;
+}
+
+.user-bar :deep(.n-alert-body) {
+    padding: 10px 14px;
 }
 
 .center {

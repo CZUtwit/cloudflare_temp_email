@@ -354,7 +354,7 @@ onMounted(async () => {
                             style="margin-bottom: 10px;">
                             {{ t('generateName') }}
                         </n-button>
-                        <n-input-group>
+                        <n-input-group class="address-compose">
                             <n-input-group-label v-if="addressPrefix">
                                 {{ addressPrefix }}
                             </n-input-group-label>
