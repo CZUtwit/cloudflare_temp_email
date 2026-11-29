@@ -626,17 +626,9 @@ export const MESSAGE_REGISTRY = {
       "en": "Please enter the correct access password",
       "zh": "请输入站点访问密码"
     },
-    "dark": {
-      "en": "Dark",
-      "zh": "深色"
-    },
     "mailbox": {
       "en": "Mailbox",
       "zh": "邮箱"
-    },
-    "light": {
-      "en": "Light",
-      "zh": "浅色"
     },
     "menu": {
       "en": "Menu",

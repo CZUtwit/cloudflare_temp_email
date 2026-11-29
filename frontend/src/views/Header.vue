@@ -5,7 +5,7 @@ import { useHead } from '@unhead/vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useIsMobile } from '../utils/composables'
 import {
-    DarkModeFilled, LightModeFilled, MenuFilled,
+    MenuFilled,
     AdminPanelSettingsFilled, MonitorHeartFilled,
     KeyboardArrowDownOutlined, OpenInNewOutlined
 } from '@vicons/material'
@@ -23,7 +23,7 @@ const message = useMessage()
 const notification = useNotification()
 
 const {
-    toggleDark, isDark, isTelegram, showAdminPage, showUserSystem,
+    isTelegram, showAdminPage, showUserSystem,
     showAuth, auth, loading, openSettings, preferredLocale, userSettings
 } = useGlobalState()
 const route = useRoute()
@@ -179,24 +179,6 @@ const menuOptions = computed(() => [
                 text: true,
                 size: "small",
                 style: "width: 100%",
-                onClick: () => { toggleDark(); showMobileMenu.value = false; }
-            },
-            {
-                default: () => isDark.value ? t('light') : t('dark'),
-                icon: () => h(
-                    NIcon, { component: isDark.value ? LightModeFilled : DarkModeFilled }
-                )
-            }
-        ),
-        key: "theme"
-    },
-    {
-        label: () => h(
-            NButton,
-            {
-                text: true,
-                size: "small",
-                style: "width: 100%",
                 tag: "a",
                 target: "_blank",
                 href: openSettings.value?.statusUrl,
@@ -333,9 +315,7 @@ onMounted(async () => {
 <style scoped>
 .header-logo {
     margin-left: 10px;
-    /* neo-brutalist: chunky rounded-square logo with hard shadow.
-       Border/shadow use the theme "ink" variable so it stays visible in
-       dark mode too (cream on dark, black on light). */
+    /* neo-brutalist: chunky rounded-square logo with hard shadow. */
     border: 3px solid var(--nb-line, #111);
     border-radius: 12px;
     box-shadow: 3px 3px 0 var(--nb-line, #111);

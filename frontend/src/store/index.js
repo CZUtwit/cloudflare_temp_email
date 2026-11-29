@@ -1,13 +1,21 @@
 import { computed, ref } from "vue";
 import {
-    createGlobalState, useStorage, useDark, useToggle,
+    createGlobalState, useStorage,
     useLocalStorage, useSessionStorage
 } from '@vueuse/core'
 
 export const useGlobalState = createGlobalState(
     () => {
-        const isDark = useDark()
-        const toggleDark = useToggle(isDark)
+        // Dark mode was removed: the site is light-only. `isDark` is kept
+        // as a constant `false` so existing consumers (mail rendering,
+        // Turnstile widget, etc.) keep working and always take their
+        // light path. A previously stored dark preference (VueUse
+        // `useDark` persisted it under `vueuse-color-scheme`) is dropped
+        // so returning visitors are not affected by stale data.
+        const isDark = ref(false)
+        try {
+            localStorage.removeItem('vueuse-color-scheme')
+        } catch { /* storage unavailable - nothing to clean up */ }
         const loading = ref(false);
         const announcement = useLocalStorage('announcement', '');
         const useSimpleIndex = useLocalStorage('useSimpleIndex', false);
@@ -159,7 +167,6 @@ export const useGlobalState = createGlobalState(
         const browserFingerprint = ref('');
         return {
             isDark,
-            toggleDark,
             loading,
             settings,
             sendMailModel,
