@@ -147,7 +147,7 @@ onMounted(async () => {
             <n-gi :span="!showSideMargin ? gridMaxCols : (gridMaxCols - 2)">
               <div class="main app-main">
                 <n-space class="app-content-space" vertical>
-                  <n-layout style="min-height: 80vh;">
+                  <n-layout>
                     <Header />
                     <router-view></router-view>
                   </n-layout>

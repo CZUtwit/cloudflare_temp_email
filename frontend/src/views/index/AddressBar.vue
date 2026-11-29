@@ -56,7 +56,7 @@ onMounted(async () => {
             <TelegramAddress />
         </div>
         <div v-else-if="showUserMailboxes" class="center">
-            <n-card :bordered="false" embedded style="max-width: 900px; width: 100%;">
+            <n-card :bordered="false" embedded style="width: 100%;">
                 <AddressManagement />
             </n-card>
         </div>
@@ -102,7 +102,9 @@ onMounted(async () => {
     text-align: left;
     place-items: center;
     justify-content: center;
-    margin: 20px;
+    /* Vertical spacing only: the card must share the header/footers exact
+       horizontal edges (same centered container), so no side margin here. */
+    margin: 20px 0;
 }
 
 .address-manage {
