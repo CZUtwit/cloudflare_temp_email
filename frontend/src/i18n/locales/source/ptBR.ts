@@ -116,6 +116,8 @@ export const ptBRMessages = {
   "views.admin.UserOauth2Settings.addOauth2": "Adicionar OAuth2",
   "components.AddressSelect.selectMailbox": "Selecionar caixa de correio",
   "views.user.AddressManagement.address": "Endereço",
+  "views.user.AddressManagement.emptyAddress": "Nenhum endereço vinculado ainda",
+  "views.user.AddressManagement.emptySearch": "Nenhum endereço correspondente",
   "views.index.TelegramAddress.address": "Endereço",
   "views.admin.SenderAccess.address": "Endereço",
   "views.index.LocalAddress.loginMethod": "Método de login",

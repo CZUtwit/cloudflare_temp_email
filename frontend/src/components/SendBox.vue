@@ -294,7 +294,9 @@ onMounted(async () => {
           {{ t('refresh') }}
         </n-button>
       </div>
-      <div style="overflow: auto; min-height: 60vh; max-height: 100vh;">
+      <n-empty v-if="data.length === 0" class="mail-empty" size="large"
+        :description="count === 0 ? t('emptySent') : undefined" />
+      <div v-else class="mail-list-scroll">
         <n-list hoverable clickable>
           <n-list-item v-for="row in data" v-bind:key="row.id" @click="() => clickRow(row)">
             <n-thing :title="row.subject">
@@ -378,6 +380,17 @@ onMounted(async () => {
 
 .mail-item {
   height: 100%;
+}
+
+.mail-empty {
+  padding: 56px 0;
+}
+
+.mail-list-scroll {
+  overflow: auto;
+  min-height: 35vh;
+  max-height: 100vh;
+  margin-top: 10px;
 }
 
 pre {

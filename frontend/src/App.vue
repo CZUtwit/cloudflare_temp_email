@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, watchEffect } from 'vue'
 import { useHead } from '@unhead/vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useGlobalState } from './store'
 import { useIsMobile } from './utils/composables'
@@ -63,6 +64,10 @@ const neoBrutalistThemeOverrides = {
 }
 const localeConfig = computed(() => getNaiveLocaleConfig(isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE))
 const isMobile = useIsMobile()
+const route = useRoute()
+// Keep reading pages at a comfortable width; admin tables and users who
+// turned side margins off still get the full width.
+const containMain = computed(() => useSideMargin.value && !route.path.includes('admin'))
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value);
 const showAd = computed(() => !isMobile.value && adClient && adSlot);
 const gridMaxCols = computed(() => showAd.value ? 8 : 12);
@@ -145,7 +150,7 @@ onMounted(async () => {
               </div>
             </n-gi>
             <n-gi :span="!showSideMargin ? gridMaxCols : (gridMaxCols - 2)">
-              <div class="main app-main">
+              <div class="main app-main" :class="{ 'app-main--contained': containMain }">
                 <n-space class="app-content-space" vertical>
                   <n-layout>
                     <Header />
@@ -233,9 +238,16 @@ onMounted(async () => {
   min-width: 0;
 }
 
+.app-main--contained {
+  max-width: 1200px;
+}
+
 @media (max-width: 767px) {
   .app-main {
-    padding-inline: 2px;
+    padding-top: env(safe-area-inset-top);
+    padding-left: max(12px, env(safe-area-inset-left));
+    /* 6px more comes from the layout's shadow room */
+    padding-right: max(6px, env(safe-area-inset-right));
   }
 }
 </style>

@@ -173,9 +173,7 @@ html.nb-light .n-button--text-type{
 
 /* ---- inputs / selects / textareas ---- */
 html.nb-light .n-input,
-html.nb-light .n-base-selection,
-html.nb-light .n-input-number,
-html.nb-light .n-auto-complete{
+html.nb-light .n-base-selection{
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px !important;
   background-color: var(--nb-surface) !important;
@@ -185,7 +183,7 @@ html.nb-light .n-auto-complete{
 html.nb-light .n-input--focus,
 html.nb-light .n-base-selection--focus,
 html.nb-light .n-base-selection--active{
-  box-shadow: var(--nb-shadow-sm) !important;
+  box-shadow: 4px 4px 0 #2457d6 !important;
   background-color: var(--nb-surface-2) !important;
 }
 
@@ -194,6 +192,25 @@ html.nb-light .n-base-selection-label,
 html.nb-light .n-input-number .n-input__input-el{
   font-weight: 600;
   color: var(--nb-text);
+}
+
+/* Naive draws its own 1px border inside each field; hide it so there is
+ * only one ink border. Focus and validation use the outer border/shadow. */
+html.nb-light .n-input > .n-input__border,
+html.nb-light .n-input > .n-input__state-border,
+html.nb-light .n-base-selection > .n-base-selection__border,
+html.nb-light .n-base-selection > .n-base-selection__state-border{
+  display: none;
+}
+
+html.nb-light .n-input--warning-status,
+html.nb-light .n-base-selection--warning-status{
+  border-color: #b8860b !important;
+}
+
+html.nb-light .n-input--error-status,
+html.nb-light .n-base-selection--error-status{
+  border-color: #e5487b !important;
 }
 
 /* dropdown / select / autocomplete menus and popovers */
@@ -215,7 +232,7 @@ html.nb-light .n-dropdown-option--selected{
 }
 
 /* ---- tabs (mailbox tab bar) ---- */
-html.nb-light .n-tabs--card-type .n-tabs-tab{
+html.nb-light .n-tabs--card-type > .n-tabs-nav .n-tabs-tab{
   border: 3px solid var(--nb-line) !important;
   border-radius: 12px 12px 0 0 !important;
   background-color: var(--nb-surface) !important;
@@ -223,7 +240,7 @@ html.nb-light .n-tabs--card-type .n-tabs-tab{
   color: var(--nb-text) !important;
 }
 
-html.nb-light .n-tabs--card-type .n-tabs-tab--active{
+html.nb-light .n-tabs--card-type > .n-tabs-nav .n-tabs-tab--active{
   background-color: var(--nb-yellow) !important;
   color: #111111 !important;
 }
@@ -527,7 +544,7 @@ html.nb-light .n-back-top{
   }
 
   /* tabs keep their full width so the row scrolls instead of squeezing */
-  html.nb-light .n-tabs--card-type .n-tabs-tab{
+  html.nb-light .n-tabs--card-type > .n-tabs-nav .n-tabs-tab{
     flex-shrink: 0;
   }
 

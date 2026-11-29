@@ -116,6 +116,8 @@ export const jaMessages = {
   "views.admin.UserOauth2Settings.addOauth2": "Oauth2 を追加",
   "components.AddressSelect.selectMailbox": "メールボックスを選択",
   "views.user.AddressManagement.address": "アドレス",
+  "views.user.AddressManagement.emptyAddress": "紐付けたアドレスはまだありません",
+  "views.user.AddressManagement.emptySearch": "一致するアドレスがありません",
   "views.index.TelegramAddress.address": "アドレス",
   "views.admin.SenderAccess.address": "アドレス",
   "views.index.LocalAddress.loginMethod": "ログイン方法",

@@ -126,7 +126,7 @@ onMounted(() => {
         </template>
         <n-tab-pane name="mailbox" :tab="t('inbox')">
           <div v-if="showMailIdQuery" style="margin-bottom: 10px;">
-            <n-input-group>
+            <n-input-group class="query-bar">
               <n-input v-model:value="mailIdQuery" />
               <n-button @click="queryMail" type="primary" tertiary>
                 {{ t('query') }}

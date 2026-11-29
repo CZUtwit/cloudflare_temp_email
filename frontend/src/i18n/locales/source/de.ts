@@ -116,6 +116,8 @@ export const deMessages = {
   "views.admin.UserOauth2Settings.addOauth2": "Oauth2 hinzufügen",
   "components.AddressSelect.selectMailbox": "Postfach auswählen",
   "views.user.AddressManagement.address": "Adresse",
+  "views.user.AddressManagement.emptyAddress": "Noch keine verknüpften Adressen",
+  "views.user.AddressManagement.emptySearch": "Keine passenden Adressen",
   "views.index.TelegramAddress.address": "Adresse",
   "views.admin.SenderAccess.address": "Adresse",
   "views.index.LocalAddress.loginMethod": "Anmeldemethode",

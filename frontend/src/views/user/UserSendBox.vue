@@ -102,7 +102,7 @@ onMounted(fetchAddresses)
                 @address-scroll="handleAddressScroll" @sent="emit('sent')" />
         </template>
         <template v-else>
-            <n-input-group>
+            <n-input-group class="query-bar">
                 <n-select v-model:value="addressFilter" :options="addressFilterOptions" clearable
                     :loading="addressLoading" :placeholder="mailboxT('addressQueryTip')"
                     @scroll="handleAddressScroll" />

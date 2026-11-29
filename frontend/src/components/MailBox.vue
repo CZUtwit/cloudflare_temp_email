@@ -529,11 +529,13 @@ onBeforeUnmount(() => {
           {{ t('refresh') }}
         </n-button>
       </n-space>
-      <div v-if="showFilterInput" style="padding: 0 10px; margin-top: 8px; margin-bottom: 10px;">
+      <div v-if="showFilterInput" style="margin-top: 10px;">
         <n-input v-model:value="localFilterKeyword"
           :placeholder="t('keywordQueryTip')" size="small" clearable />
       </div>
-      <div class="mail-list-scroll mail-list-compact">
+      <n-empty v-if="data.length === 0" class="mail-empty" size="large"
+        :description="count === 0 ? t('emptyInbox') : undefined" />
+      <div v-else class="mail-list-scroll mail-list-compact">
         <n-list hoverable clickable>
           <n-list-item v-for="row in data" v-bind:key="row.id" @click="() => clickRow(row)"
             :class="{ 'mail-list-unread': enableMailReadStatus && row.is_unread === 1 }">
@@ -603,6 +605,14 @@ onBeforeUnmount(() => {
 
 .mail-item {
   height: 100%;
+}
+
+.mail-empty {
+  padding: 56px 0;
+}
+
+.left > .mail-list-scroll {
+  margin-top: 10px;
 }
 
 :deep(.mail-item .n-card-header__main) {

@@ -7,6 +7,7 @@ import { NBadge, NPopconfirm, NButton } from 'naive-ui'
 import { useGlobalState } from '../../store'
 import { api } from '../../api'
 import { getRouterPathWithLang, utcToLocalDate } from '../../utils'
+import { useIsMobile } from '../../utils/composables'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
 
 import Login from '../common/Login.vue';
@@ -29,6 +30,9 @@ const currentAddress = ref("")
 const currentAddressId = ref(0)
 const targetUserEmail = ref('')
 const showAddressCredential = ref(false)
+const isMobile = useIsMobile()
+const addressTab = ref('address')
+const hasLoaded = ref(false)
 const currentAddressCredential = ref('')
 const credentialAddress = ref('')
 
@@ -124,6 +128,7 @@ const fetchData = async () => {
         if (page.value === 1) {
             count.value = addressCount;
         }
+        hasLoaded.value = true;
     } catch (error) {
         console.log(error)
         message.error(error.message || "error");
@@ -145,10 +150,70 @@ const searchData = () => {
     }
 }
 
+// Shared by the desktop table and the mobile cards.
+const renderActions = (row) => {
+    return h('div', { class: 'address-actions' }, [
+        h(NButton,
+            {
+                tertiary: true,
+                type: "primary",
+                onClick: () => showCredential(row)
+            },
+            { default: () => credentialT(openSettings.value.addressPasswordLoginOnly ? 'sessionToken' : 'addressCredential') }
+        ),
+        h(NPopconfirm,
+            {
+                onPositiveClick: () => changeMailAddress(row.id)
+            },
+            {
+                trigger: () => h(NButton,
+                    {
+                        tertiary: true,
+                        type: "primary",
+                    },
+                    { default: () => t('openMailbox') }
+                ),
+                default: () => `${t('openMailbox')}?`
+            }
+        ),
+        h(NButton,
+            {
+                tertiary: true,
+                type: "primary",
+                onClick: () => {
+                    currentAddressId.value = row.id;
+                    currentAddress.value = row.name;
+                    showTranferAddress.value = true;
+                }
+            },
+            { default: () => t('transferAddress') }
+        ),
+        h(NPopconfirm,
+            {
+                onPositiveClick: () => unbindAddress(row.id)
+            },
+            {
+                trigger: () => h(NButton,
+                    {
+                        tertiary: true,
+                        type: "error",
+                    },
+                    { default: () => t('unbindAddress') }
+                ),
+                default: () => t(openSettings.value.addressPasswordLoginOnly ? 'unbindPasswordTip' : 'unbindAddressTip')
+            }
+        ),
+    ])
+}
+
+const AddressActions = (props) => renderActions(props.row)
+AddressActions.props = ['row']
+
 const columns = computed(() => [
     {
         title: t('emailAddress'),
-        key: "name"
+        key: "name",
+        minWidth: 200
     },
     {
         title: t('mail_count'),
@@ -184,60 +249,8 @@ const columns = computed(() => [
     {
         title: t('actions'),
         key: 'actions',
-        render(row) {
-            return h('div', [
-                h(NButton,
-                    {
-                        tertiary: true,
-                        type: "primary",
-                        onClick: () => showCredential(row)
-                    },
-                    { default: () => credentialT(openSettings.value.addressPasswordLoginOnly ? 'sessionToken' : 'addressCredential') }
-                ),
-                h(NPopconfirm,
-                    {
-                        onPositiveClick: () => changeMailAddress(row.id)
-                    },
-                    {
-                        trigger: () => h(NButton,
-                            {
-                                tertiary: true,
-                                type: "primary",
-                            },
-                            { default: () => t('openMailbox') }
-                        ),
-                        default: () => `${t('openMailbox')}?`
-                    }
-                ),
-                h(NButton,
-                    {
-                        tertiary: true,
-                        type: "primary",
-                        onClick: () => {
-                            currentAddressId.value = row.id;
-                            currentAddress.value = row.name;
-                            showTranferAddress.value = true;
-                        }
-                    },
-                    { default: () => t('transferAddress') }
-                ),
-                h(NPopconfirm,
-                    {
-                        onPositiveClick: () => unbindAddress(row.id)
-                    },
-                    {
-                        trigger: () => h(NButton,
-                            {
-                                tertiary: true,
-                                type: "error",
-                            },
-                            { default: () => t('unbindAddress') }
-                        ),
-                        default: () => t(openSettings.value.addressPasswordLoginOnly ? 'unbindPasswordTip' : 'unbindAddressTip')
-                    }
-                ),
-            ])
-        }
+        width: 300,
+        render: (row) => renderActions(row)
     }
 ])
 
@@ -251,7 +264,7 @@ watch([page, pageSize], async () => {
 </script>
 
 <template>
-    <div>
+    <div class="address-management">
         <AddressCredentialModal v-model:show="showAddressCredential" :address="credentialAddress"
             :jwt="currentAddressCredential" />
         <n-modal v-model:show="showTranferAddress" preset="dialog" :title="t('transferAddress')">
@@ -266,24 +279,45 @@ watch([page, pageSize], async () => {
                 </n-button>
             </template>
         </n-modal>
-        <n-tabs type="segment">
+        <n-tabs v-model:value="addressTab" type="segment">
             <n-tab-pane name="address" :tab="t('address')">
-                <n-input-group style="margin-top: 10px;">
+                <n-input-group class="query-bar" style="margin-top: 10px;">
                     <n-input v-model:value="addressQuery" data-testid="user-address-search" clearable :placeholder="t('addressQueryTip')"
                         @keydown.enter="searchData" />
                     <n-button @click="searchData" type="primary" tertiary>
                         {{ t('query') }}
                     </n-button>
                 </n-input-group>
-                <div class="address-table-scroll">
-                    <n-pagination v-model:page="page" v-model:page-size="pageSize" :item-count="count"
-                        :page-sizes="[20, 50, 100]" show-size-picker>
-                        <template #prefix="{ itemCount }">
-                            {{ t('itemCount') }}: {{ itemCount }}
-                        </template>
-                    </n-pagination>
-                    <n-data-table :columns="columns" :data="data" :bordered="false" embedded />
-                </div>
+                <n-pagination v-if="count > 0" v-model:page="page" v-model:page-size="pageSize" :item-count="count"
+                    :page-sizes="[20, 50, 100]" :simple="isMobile" :show-size-picker="!isMobile">
+                    <template #prefix="{ itemCount }">
+                        {{ t('itemCount') }}: {{ itemCount }}
+                    </template>
+                </n-pagination>
+                <n-empty v-if="data.length === 0" class="address-empty" size="large"
+                    :description="hasLoaded ? t(activeQuery ? 'emptySearch' : 'emptyAddress') : undefined">
+                    <template v-if="hasLoaded && !activeQuery" #extra>
+                        <n-button type="primary" @click="addressTab = 'create_or_bind'">
+                            {{ t('create_or_bind') }}
+                        </n-button>
+                    </template>
+                </n-empty>
+                <ul v-else-if="isMobile" class="address-cards">
+                    <li v-for="row in data" :key="row.id" class="address-card">
+                        <div class="address-card-name">{{ row.name }}</div>
+                        <div class="address-card-meta">
+                            <span>{{ t('mail_count') }} <b>{{ row.mail_count }}</b></span>
+                            <span>{{ t('send_count') }} <b>{{ row.send_count }}</b></span>
+                            <span v-if="openSettings.enableAddressExpiry">
+                                {{ t('expires_at') }}
+                                <b>{{ row.expires_at ? utcToLocalDate(row.expires_at, useUTCDate) : t('neverExpires') }}</b>
+                            </span>
+                        </div>
+                        <AddressActions :row="row" />
+                    </li>
+                </ul>
+                <n-data-table v-else :columns="columns" :data="data" :scroll-x="openSettings.enableAddressExpiry ? 860 : 700"
+                    :bordered="false" embedded />
             </n-tab-pane>
             <n-tab-pane name="create_or_bind" :tab="t('create_or_bind')">
                 <Login />
@@ -293,17 +327,60 @@ watch([page, pageSize], async () => {
 </template>
 
 <style scoped>
-.n-data-table {
-    min-width: 640px;
-}
-
-.address-table-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-}
-
 .n-pagination {
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+}
+
+.address-empty {
+    padding: 48px 12px;
+}
+
+.address-cards {
+    display: grid;
+    gap: 14px;
+    margin: 14px 0 0;
+    padding: 0 4px 4px 0;
+    list-style: none;
+}
+
+.address-card {
+    padding: 14px;
+    text-align: left;
+    background: var(--nb-surface, #fff);
+    border: 3px solid var(--nb-line, #111);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--nb-line, #111);
+}
+
+.address-card-name {
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.address-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 6px 0 12px;
+    font-size: 13px;
+}
+
+.address-management :deep(.address-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.address-card :deep(.address-actions) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.address-card :deep(.address-actions .n-button) {
+    width: 100%;
+    height: auto;
+    white-space: normal;
 }
 </style>
