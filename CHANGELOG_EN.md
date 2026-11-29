@@ -19,6 +19,7 @@
 - style: |Appearance| Restyle the frontend in neo-brutalist style (cream background, 3px black borders, hard shadows, yellow/pink/mint/blue accents), light mode only; dark mode is unchanged
 - style: |Appearance| Extend the neo-brutalist style to dark mode and improve the mobile page layout (smaller shadows and paddings, modals and cards fit narrow screens, no horizontal scrolling)
 - style: |Appearance| Remove dark mode; the site is now light-only with the neo-brutalist light interface as the default
+- style: |Mobile| Make the user-center tab bar horizontally swipeable on narrow screens so clipped tabs can be reached by swiping left/right (including the address-list / add-address segment tabs), without horizontal page scrolling
 - refactor: |Mail Parsing| Extract backend mail parsing into a shared module without changing parsing behavior or WASM selection
 - refactor: |Address Expiry| Extract shared expiry checks, remove duplicate queries and fallback wrappers, validate the format and time zone of `expiresAt` (a valid future date before 2100 UTC), omit `expires_at` from creation responses, and add the expiry column only during version migration
 

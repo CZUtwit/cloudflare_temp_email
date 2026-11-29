@@ -482,4 +482,58 @@ html.nb-light .n-back-top{
   html.nb-light .n-button:not(.n-button--text-type){
     min-height: 40px;
   }
+
+  /* ---- swipeable tab bars (user center, mailbox, admin) ----
+   * On narrow screens the tab rows are wider than the viewport, so the
+   * row itself becomes a horizontal touch scroller: swipe left/right
+   * to reach the clipped tabs. The page itself never scrolls sideways.
+   * Naive UI already scrolls the active tab into view when it changes;
+   * these rules only make sure the row is a real native scroller and
+   * that the tabs keep their full width instead of being squeezed.
+   * Desktop is untouched: everything here lives in this media query. */
+
+  /* card / line tabs: Naive renders the row inside vueuc VXScroll
+   * (.v-x-scroll, a native overflow scroller with hidden scrollbars).
+   * Make it an explicit touch scroller with momentum scrolling. */
+  html.nb-light .n-tabs-nav-scroll-wrapper{
+    min-width: 0;
+  }
+
+  html.nb-light .n-tabs-nav .v-x-scroll{
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+  }
+
+  html.nb-light .n-tabs-nav .v-x-scroll::-webkit-scrollbar{
+    display: none;
+  }
+
+  /* tabs keep their full width so the row scrolls instead of squeezing */
+  html.nb-light .n-tabs--card-type .n-tabs-tab{
+    flex-shrink: 0;
+  }
+
+  /* segment tabs (mailbox list / add mailbox): Naive renders no scroll
+   * wrapper for type="segment", so the nav itself gets the scroller.
+   * min-width: max-content keeps the tabs at natural width when the
+   * rail would otherwise overflow; when it fits, nothing changes. */
+  html.nb-light .n-tabs--segment-type .n-tabs-nav{
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+  }
+
+  html.nb-light .n-tabs--segment-type .n-tabs-nav::-webkit-scrollbar{
+    display: none;
+  }
+
+  html.nb-light .n-tabs--segment-type .n-tabs-rail{
+    flex-shrink: 0;
+    min-width: max-content;
+  }
 }
