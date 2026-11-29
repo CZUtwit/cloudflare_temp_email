@@ -25,7 +25,6 @@ const theme = computed(() => isDark.value ? darkTheme : null)
 // lifting (3px borders, hard shadows) lives in styles/neo-brutalist.css.
 // Type colors are darkened variants so Naive's own tinted text stays
 // readable; the bright accent fills are painted by the CSS file.
-// Dark theme is left untouched.
 const neoBrutalistThemeOverrides = {
   common: {
     primaryColor: '#111111',
@@ -64,7 +63,49 @@ const neoBrutalistThemeOverrides = {
     borderRadius: '12px',
   },
 }
-const themeOverrides = computed(() => isDark.value ? undefined : neoBrutalistThemeOverrides)
+// Neo-brutalist dark theme: same radii/weights as the light variant; type
+// colors are bright accent variants so Naive's own tinted text stays
+// readable on the dark background (the light variant uses darkened
+// variants for the same reason).
+const neoBrutalistDarkThemeOverrides = {
+  common: {
+    primaryColor: '#ffd21f',
+    primaryColorHover: '#ffe97a',
+    primaryColorPressed: '#e0b400',
+    primaryColorSuppl: '#ffd21f',
+    infoColor: '#8fb8ff',
+    infoColorHover: '#a9c6ff',
+    infoColorPressed: '#6f9ef5',
+    infoColorSuppl: '#8fb8ff',
+    successColor: '#7fe7d2',
+    successColorHover: '#9deedd',
+    successColorPressed: '#5ccbb4',
+    successColorSuppl: '#7fe7d2',
+    warningColor: '#ffd21f',
+    warningColorHover: '#ffe97a',
+    warningColorPressed: '#e0b400',
+    warningColorSuppl: '#ffd21f',
+    errorColor: '#ff6fa5',
+    errorColorHover: '#ff8fb8',
+    errorColorPressed: '#e5497f',
+    errorColorSuppl: '#ff6fa5',
+    borderRadius: '12px',
+    borderRadiusSmall: '10px',
+    fontWeightStrong: '700',
+  },
+  Button: {
+    borderRadiusMedium: '12px',
+    borderRadiusSmall: '10px',
+    fontWeight: '700',
+  },
+  Card: {
+    borderRadius: '16px',
+  },
+  Input: {
+    borderRadius: '12px',
+  },
+}
+const themeOverrides = computed(() => isDark.value ? neoBrutalistDarkThemeOverrides : neoBrutalistThemeOverrides)
 const localeConfig = computed(() => getNaiveLocaleConfig(isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE))
 const isMobile = useIsMobile()
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value);
@@ -74,8 +115,8 @@ const gridMaxCols = computed(() => showAd.value ? 8 : 12);
 watchEffect(() => {
   if (typeof document === 'undefined') return
   document.documentElement.lang = isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE
-  // Neo-brutalist look applies to the light theme only (see
-  // styles/neo-brutalist.css); dark mode keeps Naive's default dark theme.
+  // Neo-brutalist look applies to both themes now (see
+  // styles/neo-brutalist.css); the html class scopes the palette.
   document.documentElement.classList.toggle('nb-light', !isDark.value)
   document.documentElement.classList.toggle('nb-dark', isDark.value)
 })
